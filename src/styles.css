@@ -520,6 +520,11 @@ button:focus-visible { outline: 2px solid #a85870; outline-offset: 5px; }
     filter: blur(var(--blur)) drop-shadow(0 0 5px #efbdd0);
   }
 }
+@keyframes galaxy-orbit-mobile {
+  0% { opacity: 0; transform: translate3d(-50%, -50%, 0) rotate(var(--angle)) translateX(0) scale(.04) rotate(0); }
+  16% { opacity: var(--opacity); }
+  100% { opacity: var(--opacity); transform: translate3d(-50%, -50%, 0) rotate(calc(var(--angle) + var(--spin))) translateX(var(--radius)) scale(var(--scale)) rotate(var(--spin)); }
+}
 @keyframes flower-circle-boom {
   0% { opacity: .65; transform: translate(-50%, -50%) scale(.1); }
   70% { opacity: .34; }
@@ -654,6 +659,10 @@ button:focus-visible { outline: 2px solid #a85870; outline-offset: 5px; }
 @keyframes photo-reveal { from { filter: saturate(.35) brightness(1.15); } to { filter: saturate(1) brightness(1); } }
 
 @media (max-width: 760px) {
+  .galaxy-particle { filter: none; animation-name: galaxy-orbit-mobile; backface-visibility: hidden; }
+  .scattered-lily { filter: none; }
+  .emerging-lily { width: clamp(140px, 34vmin, 260px); filter: none; }
+  .galaxy-field::before, .galaxy-field::after { width: 12vmin; box-shadow: none; }
   .paper-bow--left { left: -13px; }
   .paper-bow--right { right: -13px; }
   .bouquet-backdrop { --bouquet-opacity: .24; top: 8%; width: clamp(260px, 72vw, 390px); }

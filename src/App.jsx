@@ -7,23 +7,34 @@ const lilyImages = [
   "/lilies/4.png",
   "/lilies/5.png",
 ];
-const galaxyParticles = Array.from({ length: 176 }, (_, index) => {
-  const arm = index % 8;
-  const step = Math.floor(index / 8) / 21;
-  const wobble = Math.sin(index * 17.17) * 11;
-  return {
-    angle: `${arm * 45 + step * 255 + wobble}deg`,
-    delay: `${Math.round(260 + step * 520 + (index % 8) * 32)}ms`,
-    duration: `${(4.45 + (index % 5) * 0.2).toFixed(2)}s`,
-    radius: `${step * 50}vmax`,
-    size: `${38 + (index * 11) % 34}px`,
-    scale: (0.9 + ((index * 19) % 45) / 100).toFixed(2),
-    opacity: (0.5 + ((index * 7) % 35) / 100).toFixed(2),
-    spin: `${240 + (index % 3) * 120}deg`,
-    blur: `${((index * 3) % 4) / 10}px`,
-    src: lilyImages[(index * 3) % lilyImages.length],
-  };
-});
+function createGalaxyParticles(count, compact = false) {
+  const arms = 8;
+  const rings = count / arms;
+
+  return Array.from({ length: count }, (_, index) => {
+    const arm = index % arms;
+    const ring = Math.floor(index / arms);
+    const sourceRing = Math.round((ring * 21) / (rings - 1));
+    const sourceIndex = sourceRing * arms + arm;
+    const step = sourceRing / 21;
+    const wobble = Math.sin(sourceIndex * 17.17) * 11;
+    return {
+      angle: `${arm * 45 + step * 255 + wobble}deg`,
+      delay: `${Math.round(260 + step * 520 + arm * 32)}ms`,
+      duration: `${(4.45 + (sourceIndex % 5) * 0.2).toFixed(2)}s`,
+      radius: `${step * 50}vmax`,
+      size: `${compact ? 18 + (sourceIndex * 7) % 14 : 38 + (sourceIndex * 11) % 34}px`,
+      scale: (0.9 + ((sourceIndex * 19) % 45) / 100).toFixed(2),
+      opacity: (0.5 + ((sourceIndex * 7) % 35) / 100).toFixed(2),
+      spin: `${240 + (sourceIndex % 3) * 120}deg`,
+      blur: `${((sourceIndex * 3) % 4) / 10}px`,
+      src: lilyImages[(sourceIndex * 3) % lilyImages.length],
+    };
+  });
+}
+
+const desktopGalaxyParticles = createGalaxyParticles(176);
+const mobileGalaxyParticles = createGalaxyParticles(128, true);
 
 function ScatteredLily({ src }) {
   return <img className="scattered-lily" src={src} alt="" draggable="false" />;
@@ -487,12 +498,23 @@ function GiftPage() {
 
 function App() {
   const [phase, setPhase] = useState("sealed");
+  const [compactViewport, setCompactViewport] = useState(
+    () => window.matchMedia("(max-width: 760px)").matches,
+  );
+  const galaxyParticles = compactViewport ? mobileGalaxyParticles : desktopGalaxyParticles;
 
   useEffect(() => {
     lilyImages.forEach((src) => {
       const image = new Image();
       image.src = src;
     });
+  }, []);
+
+  useEffect(() => {
+    const viewportQuery = window.matchMedia("(max-width: 760px)");
+    const updateViewport = () => setCompactViewport(viewportQuery.matches);
+    viewportQuery.addEventListener("change", updateViewport);
+    return () => viewportQuery.removeEventListener("change", updateViewport);
   }, []);
 
   useEffect(() => {
