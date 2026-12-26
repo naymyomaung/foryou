@@ -199,7 +199,7 @@ function MusicCard() {
   );
 }
 
-function PhotoCard({ number, src, revealed, onReveal }) {
+function PhotoCard({ number, src, caption, revealed, onReveal }) {
   const [scratchPath, setScratchPath] = useState("");
   const scratchingRef = useRef(false);
   const lastPointRef = useRef(null);
@@ -293,7 +293,7 @@ function PhotoCard({ number, src, revealed, onReveal }) {
     <button
       className={`photo-card photo-card--${number}${revealed ? " photo-card--revealed" : ""}`}
       onClick={handleKeyboardScratch}
-      aria-label={revealed ? "Scratch card revealed" : "Scratch to reveal a hidden photo"}
+      aria-label={revealed ? caption : "Scratch to reveal a hidden photo"}
       aria-pressed={revealed}
     >
       <span className="photo-scene" aria-hidden="true">
@@ -342,7 +342,7 @@ function PhotoCard({ number, src, revealed, onReveal }) {
           </g>
         </svg>
       </span>
-      <span className="photo-caption">{revealed ? "a day to remember" : "♡"}</span>
+      <span className="photo-caption">{revealed ? caption : "♡"}</span>
     </button>
   );
 }
@@ -411,7 +411,7 @@ function GiftPage() {
         <LilyGarden scene="music" />
         <VecteezyDecorations scene="music" />
         <LoveDoodles scene="music" />
-        <span className="scene-phrase scene-phrase--music" aria-hidden="true">your favorite song<br />on repeat</span>
+        <span className="scene-phrase scene-phrase--music" aria-hidden="true">Your favorite song,<br />playing on repeat,</span>
         <span className="scene-doodle scene-doodle--one" aria-hidden="true">✧</span>
         <span className="scene-doodle scene-doodle--two" aria-hidden="true">♡</span>
         <div className="bouquet-backdrop" aria-hidden="true">
@@ -422,6 +422,7 @@ function GiftPage() {
           <img className="page-sticker page-sticker--music-art" src="/decorations/add4.png" alt="" draggable="false" />
         </div>
         <MusicCard />
+        <p className="music-note">Because some melodies never get old, just like the love I have for you.</p>
       </section>
 
       <section ref={letterSectionRef} className="story-section letter-section">
@@ -455,15 +456,17 @@ function GiftPage() {
             <span className="letter-doodle letter-doodle--sparkle" aria-hidden="true">✧</span>
             <span className="letter-doodle letter-doodle--heart-small" aria-hidden="true">♡</span>
             <span className="letter-doodle letter-doodle--star" aria-hidden="true">✦</span>
-            <span className="letter-date">a little note, just because</span>
-            <p className="letter-dear">Dear you,</p>
+
+            <p className="letter-recipient">To my favorite girl</p>
+            <p className="letter-dear">Dear my love,</p>
             <p className="letter-message">
-              You are my favorite story, and every day with you is a page I want to keep.
+              You are my favorite person, my sweetest thought, and the most beautiful part of my everyday life.
             </p>
             <p className="letter-message">
-              I can&apos;t wait to keep writing our little chapters, one sweet memory at a time.
+              Every moment with you becomes a memory I never want to forget. I hope I get to keep loving you,
+              making you smile, and writing our little story together for a lifetime.
             </p>
-            <p className="letter-signoff">Always,<br /><span>someone who adores you</span></p>
+            <p className="letter-signoff">Always yours,<br /><span>The one who loves you endlessly ♡</span></p>
             <span className="letter-postmark">♡</span>
             <span className="letter-fold-cover" aria-hidden="true">
               <img src="/decorations/letter-cover.png" alt="" draggable="false" />
@@ -479,14 +482,38 @@ function GiftPage() {
         <LilyGarden scene="scratch" />
         <VecteezyDecorations scene="scratch" />
         <LoveDoodles scene="scratch" />
-        <span className="scene-phrase scene-phrase--scratch" aria-hidden="true">every little moment<br />treasured</span>
+        <span className="scene-phrase scene-phrase--scratch" aria-hidden="true">MY TODAY,<br />MY TOMORROW,<br />MY ALWAYS</span>
         <span className="scene-doodle scene-doodle--one" aria-hidden="true">✧</span>
         <span className="scene-doodle scene-doodle--two" aria-hidden="true">♡</span>
         <div className="photo-stack">
-          <PhotoCard number="one" src="/memories/photo-one.png" revealed={revealedPhotos[0]} onReveal={() => revealPhoto(0)} />
-          <PhotoCard number="two" src="/memories/photo-two.jpg" revealed={revealedPhotos[1]} onReveal={() => revealPhoto(1)} />
-          <PhotoCard number="three" src="/memories/moe3.jpg" revealed={revealedPhotos[2]} onReveal={() => revealPhoto(2)} />
-          <PhotoCard number="four" src="/memories/moe4.jpg" revealed={revealedPhotos[3]} onReveal={() => revealPhoto(3)} />
+          <PhotoCard
+            number="one"
+            src="/memories/photo-one.png"
+            caption="My favorite girl, in every lifetime."
+            revealed={revealedPhotos[0]}
+            onReveal={() => revealPhoto(0)}
+          />
+          <PhotoCard
+            number="two"
+            src="/memories/photo-two.jpg"
+            caption="You make my ordinary days feel magical."
+            revealed={revealedPhotos[1]}
+            onReveal={() => revealPhoto(1)}
+          />
+          <PhotoCard
+            number="three"
+            src="/memories/moe3.jpg"
+            caption="If home were a person, it would be you"
+            revealed={revealedPhotos[2]}
+            onReveal={() => revealPhoto(2)}
+          />
+          <PhotoCard
+            number="four"
+            src="/memories/moe4.jpg"
+            caption="I don't need a perfect life. I just want a life with you."
+            revealed={revealedPhotos[3]}
+            onReveal={() => revealPhoto(3)}
+          />
         </div>
         <a className="vecteezy-credit" href="https://www.vecteezy.com/" target="_blank" rel="noopener noreferrer">
           Illustrations via Vecteezy.com

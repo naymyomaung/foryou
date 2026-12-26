@@ -218,7 +218,7 @@ button:focus-visible { outline: 2px solid #a85870; outline-offset: 5px; }
 }
 .scene-phrase--music { top: 7%; --phrase-color: #f7c66e; --phrase-accent: #e8795f; }
 .scene-phrase--letter { bottom: 5%; --phrase-color: #f4a0ad; --phrase-accent: #df7182; }
-.scene-phrase--scratch { bottom: 5%; font-size: clamp(24px, 4vw, 48px); --phrase-color: #f7b17e; --phrase-accent: #e77660; }
+.scene-phrase--scratch { bottom: 1%; font-size: clamp(28px, 4.5vw, 56px); --phrase-color: #f7b17e; --phrase-accent: #e77660; }
 .music-section.is-visible .scene-phrase,
 .scratch-section.is-visible .scene-phrase,
 .letter-section.is-visible .letter-stage > .scene-phrase {
@@ -311,6 +311,23 @@ button:focus-visible { outline: 2px solid #a85870; outline-offset: 5px; }
   opacity: 0;
 }
 .music-section.is-visible .music-card { animation: music-card-pop .9s cubic-bezier(.16,.76,.25,1) 100ms both; }
+.music-note {
+  position: absolute;
+  z-index: 2;
+  top: calc(50% + 74px);
+  right: 0;
+  left: 0;
+  width: min(540px, calc(100% - 48px));
+  margin: 0 auto;
+  color: #92736e;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(15px, 1.5vw, 18px);
+  font-style: italic;
+  line-height: 1.45;
+  text-align: center;
+  opacity: 0;
+}
+.music-section.is-visible .music-note { animation: text-rise .65s ease 420ms both; }
 .music-card audio { display: none; }
 .record-cover { flex: 0 0 58px; height: 58px; overflow: hidden; background: #6f3436; }
 .record-cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -438,18 +455,21 @@ button:focus-visible { outline: 2px solid #a85870; outline-offset: 5px; }
 .letter-section.is-visible .letter-doodle--heart-small { animation-delay: 260ms; }
 .letter-section.is-visible .letter-doodle--star { animation-delay: 340ms; }
 .letter-date { position: relative; z-index: 1; display: block; color: #a47680; font-size: 12px; letter-spacing: .5px; text-align: center; }
-.letter-dear { position: relative; z-index: 1; margin: 24px 0 13px; font-family: "Comic Sans MS", "Chalkboard SE", "Bradley Hand", cursive; font-size: 22px; font-style: italic; }
+.letter-recipient { position: relative; z-index: 1; margin: 10px 0 0; color: #aa6470; font-family: "Playfair Display", Georgia, serif; font-size: clamp(16px, 2vw, 20px); font-style: italic; font-weight: 600; text-align: center; }
+.letter-dear { position: relative; z-index: 1; margin: 16px 0 13px; font-family: "Comic Sans MS", "Chalkboard SE", "Bradley Hand", cursive; font-size: 22px; font-style: italic; }
 .letter-message { position: relative; z-index: 1; margin: 0 0 12px; font-family: "Comic Sans MS", "Chalkboard SE", "Bradley Hand", cursive; font-size: 18px; line-height: 1.55; }
 .letter-signoff { position: relative; z-index: 1; margin: 18px 0 0; color: #847369; font-family: "Comic Sans MS", "Chalkboard SE", "Bradley Hand", cursive; font-size: 16px; font-style: italic; line-height: 1.55; }
 .letter-signoff span { color: #aa6470; font-size: 20px; }
 .letter-section.is-visible .letter-date,
+.letter-section.is-visible .letter-recipient,
 .letter-section.is-visible .letter-dear,
 .letter-section.is-visible .letter-message,
 .letter-section.is-visible .letter-signoff { animation: text-rise .6s ease both; }
-.letter-section.is-visible .letter-dear { animation-delay: 100ms; }
-.letter-section.is-visible .letter-dear + .letter-message { animation-delay: 190ms; }
-.letter-section.is-visible .letter-message + .letter-message { animation-delay: 280ms; }
-.letter-section.is-visible .letter-signoff { animation-delay: 370ms; }
+.letter-section.is-visible .letter-recipient { animation-delay: 90ms; }
+.letter-section.is-visible .letter-dear { animation-delay: 170ms; }
+.letter-section.is-visible .letter-dear + .letter-message { animation-delay: 260ms; }
+.letter-section.is-visible .letter-message + .letter-message { animation-delay: 350ms; }
+.letter-section.is-visible .letter-signoff { animation-delay: 440ms; }
 .letter-postmark { position: absolute; right: 22px; bottom: 22px; color: #cf9693; font-family: Georgia, serif; font-size: 24px; transform: rotate(-14deg); }
 .letter-fold-cover {
   position: absolute;
@@ -469,12 +489,12 @@ button:focus-visible { outline: 2px solid #a85870; outline-offset: 5px; }
 }
 .letter-fold-cover img { display: block; width: 100%; height: 100%; object-fit: contain; }
 
-.photo-stack { position: relative; z-index: 4; width: min(520px, calc(100% - 40px)); height: 470px; }
+.photo-stack { position: relative; top: -72px; z-index: 4; width: min(620px, calc(100% - 40px)); height: 570px; }
 .photo-card {
   position: absolute;
-  width: min(205px, 40%);
-  height: 232px;
-  padding: 12px 12px 34px;
+  width: min(260px, 42%);
+  height: 290px;
+  padding: 14px 14px 44px;
   border: 0;
   background: #fffdf6;
   box-shadow: 0 5px 13px #483b2d26;
@@ -484,8 +504,8 @@ button:focus-visible { outline: 2px solid #a85870; outline-offset: 5px; }
 }
 .photo-card--one { top: 0; left: 2%; transform: rotate(-9deg); }
 .photo-card--two { top: 22px; right: 2%; transform: rotate(8deg); }
-.photo-card--three { top: 222px; left: 12%; transform: rotate(8deg); }
-.photo-card--four { top: 198px; right: 12%; transform: rotate(-8deg); }
+.photo-card--three { top: 278px; left: 12%; transform: rotate(8deg); }
+.photo-card--four { top: 254px; right: 12%; transform: rotate(-8deg); }
 .scratch-section.is-visible .photo-card--one { animation: photo-pop-one .85s cubic-bezier(.16,.76,.25,1) 100ms both; }
 .scratch-section.is-visible .photo-card--two { animation: photo-pop-two .85s cubic-bezier(.16,.76,.25,1) 260ms both; }
 .scratch-section.is-visible .photo-card--three { animation: photo-pop-three .85s cubic-bezier(.16,.76,.25,1) 420ms both; }
@@ -498,9 +518,9 @@ button:focus-visible { outline: 2px solid #a85870; outline-offset: 5px; }
 .scratch-section.is-visible .photo-caption { animation: text-rise .5s ease .55s both; }
 .photo-scene { position: relative; display: block; width: 100%; height: 100%; overflow: hidden; background: #f6eee4; }
 .photo-memory { display: block; width: 100%; height: 100%; object-fit: cover; }
-.scratch-coating { position: absolute; z-index: 2; inset: 12px 12px 34px; display: block; overflow: hidden; cursor: crosshair; touch-action: none; transition: opacity .55s ease; }
+.scratch-coating { position: absolute; z-index: 2; inset: 14px 14px 44px; display: block; overflow: hidden; cursor: crosshair; touch-action: none; transition: opacity .55s ease; }
 .scratch-coating svg { display: block; width: 100%; height: 100%; }
-.photo-caption { position: absolute; right: 0; bottom: 5px; left: 0; color: #9c766b; font-family: "Playfair Display", Georgia, serif; font-size: 10px; font-style: italic; }
+.photo-caption { position: absolute; right: 4px; bottom: 6px; left: 4px; color: #9c766b; font-family: "Playfair Display", Georgia, serif; font-size: 14px; font-style: italic; line-height: 1.15; text-align: center; }
 .photo-card--revealed .scratch-coating { opacity: 0; pointer-events: none; }
 .photo-card--revealed .photo-scene { animation: photo-reveal .6s ease both; }
 
@@ -681,13 +701,14 @@ button:focus-visible { outline: 2px solid #a85870; outline-offset: 5px; }
   .vecteezy-decorations--letter .vecteezy-art--sketch { top: 1%; left: 50%; }
   .vecteezy-decorations--letter .vecteezy-art--hearts { bottom: 22%; left: 2%; }
   .vecteezy-decorations--scratch .vecteezy-art--hearts { top: 42%; left: 2%; }
-  .photo-stack { width: min(450px, calc(100% - 28px)); height: 390px; }
-  .photo-card { width: min(175px, 41%); height: 180px; padding: 8px 8px 27px; }
+  .photo-stack { top: 0; width: min(500px, calc(100% - 28px)); height: 470px; }
+  .photo-card { width: min(220px, 46%); height: 238px; padding: 10px 10px 44px; }
   .photo-card--one { top: 0; left: 2%; }
   .photo-card--two { top: 22px; right: 2%; }
-  .photo-card--three { top: 184px; left: 8%; }
-  .photo-card--four { top: 162px; right: 8%; }
-  .scratch-coating { inset: 8px 8px 27px; }
+  .photo-card--three { top: 218px; left: 8%; }
+  .photo-card--four { top: 198px; right: 8%; }
+  .scratch-coating { inset: 10px 10px 44px; }
+  .photo-caption { font-size: 13px; }
 }
 @media (max-width: 480px) {
   .bouquet-backdrop { --bouquet-opacity: .2; top: 7%; width: clamp(240px, 78vw, 300px); }
@@ -702,14 +723,14 @@ button:focus-visible { outline: 2px solid #a85870; outline-offset: 5px; }
   .vecteezy-art--hearts { width: 118px; }
   .vecteezy-credit { right: 5px; bottom: 5px; padding: 2px 5px; font-size: 8px; }
   .letter-message { font-size: 11px; }
-  .photo-stack { width: calc(100% - 28px); height: 350px; }
-  .photo-card { width: min(150px, 43%); height: 170px; padding: 6px 6px 22px; }
+  .photo-stack { width: calc(100% - 28px); height: 450px; }
+  .photo-card { width: min(175px, 48%); height: 210px; padding: 8px 8px 50px; }
   .photo-card--one { top: 0; left: 2%; }
   .photo-card--two { top: 20px; right: 2%; }
-  .photo-card--three { top: 170px; left: 8%; }
-  .photo-card--four { top: 150px; right: 8%; }
-  .scratch-coating { inset: 6px 6px 22px; }
-  .photo-caption { font-size: 8px; bottom: 3px; }
+  .photo-card--three { top: 218px; left: 8%; }
+  .photo-card--four { top: 198px; right: 8%; }
+  .scratch-coating { inset: 8px 8px 50px; }
+  .photo-caption { font-size: 12px; bottom: 4px; line-height: 1.15; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
